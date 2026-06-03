@@ -1,0 +1,13 @@
+[
+  {
+    "model": "students.student",
+    "pk": 1,
+    "fields": {
+      "last_name": "Иванов",
+      "first_name": "Иван",
+      "patronymic": "Иванович",
+      "account": 1,
+      "group": 1
+    }
+  }
+]

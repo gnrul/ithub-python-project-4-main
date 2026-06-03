@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ topic.title }}</title>
+</head>
+<body>
+    <h1>{{ topic.title }}</h1>
+    <p>Часов: {{ topic.duration }}</p>
+    <div>{{ topic.content|linebreaks }}</div>
+
+    {% if assignment %}
+        <h2>Контрольная точка (макс. балл: {{ assignment.weight }})</h2>
+        {% if submission %}
+            {% if submission.score is not None %}
+                <p><strong>Ваша оценка: {{ submission.score }}</strong></p>
+            {% else %}
+                <p>На проверке</p>
+            {% endif %}
+        {% else %}
+            <form method="post">
+                {% csrf_token %}
+                <textarea name="answer" rows="5" cols="50" placeholder="Ваш ответ"></textarea><br>
+                <button type="submit">Отправить</button>
+            </form>
+        {% endif %}
+    {% else %}
+        <p>К этой теме нет контрольной точки.</p>
+    {% endif %}
+
+    <a href="{% url 'course_detail' topic.discipline.course_set.first.id %}">Назад к курсу</a>
+</body>
+</html>

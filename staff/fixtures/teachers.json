@@ -1,0 +1,12 @@
+[
+  {
+    "model": "staff.teacher",
+    "pk": 1,
+    "fields": {
+      "last_name": "Петров",
+      "first_name": "Петр",
+      "patronymic": "Петрович",
+      "account": 2
+    }
+  }
+]

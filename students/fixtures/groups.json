@@ -1,0 +1,7 @@
+[
+  {
+    "model": "students.group",
+    "pk": 1,
+    "fields": { "name": "IT-9.24.2", "course": "2" }
+  }
+]

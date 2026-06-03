@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ course.discipline.title }}</title>
+</head>
+<body>
+    <h1>{{ course.discipline.title }}</h1>
+    <p>Группа: {{ course.group.name }}</p>
+    <p>Часов изучения: {{ total_hours }}</p>
+    <p>Максимальный балл: {{ total_max }}</p>
+    <p>Ваш балл: {{ total_score }}</p>
+
+    <h2>Темы</h2>
+    <ul>
+    {% for item in topics_data %}
+        <li>
+            <a href="{% url 'topic_detail' item.topic.id %}">{{ item.topic.title }}</a> ({{ item.topic.duration }} ч.)
+            {% if item.assignment %}
+                — КТ:
+                {% if item.submission %}
+                    {% if item.submission.score is not None %}
+                        балл: {{ item.submission.score }}/{{ item.assignment.weight }} (сдано)
+                    {% else %}
+                        на проверке
+                    {% endif %}
+                {% else %}
+                    не сдано
+                {% endif %}
+            {% endif %}
+        </li>
+    {% endfor %}
+    </ul>
+    <a href="{% url 'course_list' %}">Назад</a>
+</body>
+</html>

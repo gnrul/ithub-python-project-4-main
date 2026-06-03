@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Список курсов</title>
+</head>
+<body>
+    <h1>Список дисциплин</h1>
+    <table border="1">
+        <thead>
+            <tr><th>Дисциплина</th><th>Группа</th><th>Баллы</th><th>Оценка</th></tr>
+        </thead>
+        <tbody>
+            {% for course in courses %}
+            <tr>
+                <td><a href="{% url 'course_detail' course.id %}">{{ course.discipline.title }}</a></td>
+                <td>{{ course.group.name }}</td>
+                <td>{{ course.total_score }} из {{ course.total_max }}</td>
+                <td>{{ course.grade }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">Нет курсов</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{% url 'logout' %}">Выйти</a>
+</body>
+</html>
